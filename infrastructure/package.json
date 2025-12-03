@@ -1,0 +1,40 @@
+{
+  "name": "frankenstein-seance-infrastructure",
+  "version": "1.0.0",
+  "description": "AWS CDK infrastructure for Frankenstein's Séance",
+  "main": "index.js",
+  "scripts": {
+    "build": "tsc",
+    "watch": "tsc -w",
+    "cdk": "cdk",
+    "synth": "cdk synth",
+    "deploy": "cdk deploy --require-approval never",
+    "diff": "cdk diff",
+    "destroy": "cdk destroy",
+    "bootstrap": "cdk bootstrap",
+    "init-db": "ts-node scripts/init-database.ts"
+  },
+  "keywords": [
+    "aws",
+    "cdk",
+    "infrastructure",
+    "frankenstein"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "aws-cdk-lib": "^2.172.0",
+    "constructs": "^10.4.2",
+    "source-map-support": "^0.5.21"
+  },
+  "devDependencies": {
+    "@aws-sdk/client-cloudformation": "^3.940.0",
+    "@aws-sdk/client-secrets-manager": "^3.940.0",
+    "@types/node": "^24.10.1",
+    "@types/pg": "^8.15.6",
+    "aws-cdk": "^2.1033.0",
+    "pg": "^8.16.3",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.9.3"
+  }
+}

@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Angular Personas - Test</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      font-family: 'Courier New', monospace;
+      background: linear-gradient(135deg, #0a0a0f 0%, #1a1a2e 100%);
+      color: #00ff00;
+      min-height: 100vh;
+      padding: 2rem;
+    }
+    
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    
+    h1 {
+      text-align: center;
+      margin-bottom: 2rem;
+      color: #00ff00;
+      text-shadow: 0 0 20px rgba(0, 255, 0, 0.5);
+      font-size: 2.5rem;
+    }
+    
+    .test-controls {
+      background: rgba(20, 20, 30, 0.8);
+      border: 1px solid rgba(100, 255, 100, 0.3);
+      border-radius: 12px;
+      padding: 1.5rem;
+      margin-bottom: 2rem;
+    }
+    
+    .test-controls h2 {
+      margin-bottom: 1rem;
+      font-size: 1.25rem;
+    }
+    
+    .button-group {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    
+    button {
+      background: rgba(0, 255, 0, 0.1);
+      border: 1px solid rgba(0, 255, 0, 0.4);
+      color: #00ff00;
+      padding: 0.75rem 1.5rem;
+      border-radius: 6px;
+      cursor: pointer;
+      font-family: 'Courier New', monospace;
+      font-size: 0.95rem;
+      transition: all 0.3s ease;
+    }
+    
+    button:hover {
+      background: rgba(0, 255, 0, 0.2);
+      border-color: rgba(0, 255, 0, 0.6);
+      box-shadow: 0 0 15px rgba(0, 255, 0, 0.3);
+    }
+    
+    .component-wrapper {
+      background: rgba(10, 10, 20, 0.6);
+      border: 2px solid rgba(100, 255, 100, 0.3);
+      border-radius: 12px;
+      padding: 2rem;
+      min-height: 400px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>👻 Angular Personas Component Test 👻</h1>
+    
+    <div class="test-controls">
+      <h2>Test Controls</h2>
+      <div class="button-group">
+        <button onclick="loadSamplePersonas()">Load Sample Personas</button>
+        <button onclick="toggleLoading()">Toggle Loading</button>
+        <button onclick="clearPersonas()">Clear Personas</button>
+        <button onclick="addSinglePersona()">Add Single Persona</button>
+      </div>
+    </div>
+    
+    <div class="component-wrapper">
+      <angular-personas id="personas" loading="false"></angular-personas>
+    </div>
+  </div>
+  
+  <script type="module" src="/src/main.ts"></script>
+  <script>
+    const personasElement = document.getElementById('personas');
+    
+    const samplePersonas = [
+      {
+        name: 'Grace Hopper',
+        era: '1960s',
+        language: 'COBOL',
+        response: 'Well now, let me tell you something about this code. I\'ve debugged computers with actual bugs - moths, to be precise. This code here has some logical bugs that need squashing.\n\nFirst off, your variable names are cryptic. Remember: code is read more often than it\'s written. Use descriptive names!\n\nSecond, I see you\'re not handling errors properly. A ship in port is safe, but that\'s not what ships are built for. Your code needs to handle the storms.',
+        codeExample: 'function processData(data) {\n  if (!data) {\n    throw new Error("Invalid data");\n  }\n  return data.map(item => item.value);\n}'
+      },
+      {
+        name: 'Dennis Ritchie',
+        era: '1970s',
+        language: 'C',
+        response: 'This is unnecessarily complex. Unix philosophy: do one thing and do it well.\n\nYour function is trying to do too much. Break it down. Simplicity is key.\n\nAlso, watch your memory. Every allocation should have a clear deallocation path.',
+        codeExample: 'int process(int *data, size_t len) {\n  for (size_t i = 0; i < len; i++) {\n    data[i] *= 2;\n  }\n  return 0;\n}'
+      },
+      {
+        name: 'Guido van Rossum',
+        era: '1990s-2000s',
+        language: 'Python',
+        response: 'Let\'s make this more Pythonic! There should be one obvious way to do it.\n\nYour code works, but it\'s not idiomatic. Use list comprehensions where appropriate. Embrace Python\'s readability.\n\nRemember: explicit is better than implicit, but simple is better than complex.',
+        codeExample: '# Instead of loops, use comprehensions\nresult = [x * 2 for x in data if x > 0]\n\n# Use context managers\nwith open("file.txt") as f:\n    content = f.read()'
+      }
+    ];
+    
+    function loadSamplePersonas() {
+      // Set properties directly on the element
+      personasElement.personas = samplePersonas;
+      personasElement.loading = false;
+      console.log('Personas loaded:', personasElement.personas);
+    }
+    
+    function toggleLoading() {
+      const currentLoading = personasElement.loading;
+      personasElement.loading = !currentLoading;
+      console.log('Loading state:', personasElement.loading);
+    }
+    
+    function clearPersonas() {
+      personasElement.personas = [];
+      personasElement.loading = false;
+      console.log('Personas cleared');
+    }
+    
+    function addSinglePersona() {
+      const newPersona = {
+        name: 'Graydon Hoare',
+        era: '2010s',
+        language: 'Rust',
+        response: 'Memory safety without garbage collection - that\'s what we need here.\n\nYour code has potential ownership issues. In Rust, we\'d make these guarantees at compile time.\n\nConsider: who owns this data? When is it freed? These questions should have clear answers.',
+        codeExample: 'fn process_data(data: Vec<i32>) -> Vec<i32> {\n    data.into_iter()\n        .filter(|&x| x > 0)\n        .map(|x| x * 2)\n        .collect()\n}'
+      };
+      
+      const current = personasElement.personas || [];
+      const personas = [...current, newPersona];
+      personasElement.personas = personas;
+      console.log('Added persona, total:', personas.length);
+    }
+    
+    // Load sample data on page load
+    setTimeout(() => {
+      loadSamplePersonas();
+    }, 500);
+  </script>
+</body>
+</html>

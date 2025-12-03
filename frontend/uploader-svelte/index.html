@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Svelte Uploader - Test</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 40px;
+      background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    h1 {
+      color: #c8a2c8;
+      text-align: center;
+      margin-bottom: 40px;
+      font-size: 32px;
+    }
+
+    .test-info {
+      background: rgba(139, 0, 139, 0.1);
+      border: 1px solid rgba(139, 0, 139, 0.3);
+      border-radius: 8px;
+      padding: 20px;
+      margin-top: 40px;
+      color: #c8a2c8;
+    }
+
+    .test-info h2 {
+      margin-top: 0;
+      font-size: 18px;
+    }
+
+    .test-info pre {
+      background: rgba(0, 0, 0, 0.3);
+      padding: 12px;
+      border-radius: 4px;
+      overflow-x: auto;
+      font-size: 12px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>🔥 Svelte Code Uploader Test</h1>
+    
+    <svelte-uploader id="uploader"></svelte-uploader>
+
+    <div class="test-info">
+      <h2>Event Log</h2>
+      <pre id="event-log">Waiting for events...</pre>
+    </div>
+  </div>
+
+  <script type="module">
+    import './src/main.ts';
+
+    const eventLog = document.getElementById('event-log');
+    const uploader = document.getElementById('uploader');
+
+    // Sample codes for testing
+    const sampleCodes = [
+      {
+        id: 'memory-leak',
+        title: 'Memory Leak Example',
+        description: 'Python code with unclosed file handle',
+        language: 'python',
+        issueType: 'memory_leak',
+        code: 'def read_file():\n    f = open("data.txt")\n    return f.read()'
+      },
+      {
+        id: 'sql-injection',
+        title: 'SQL Injection Vulnerability',
+        description: 'Node.js code with SQL injection risk',
+        language: 'javascript',
+        issueType: 'security',
+        code: 'const query = "SELECT * FROM users WHERE id = " + userId;'
+      },
+      {
+        id: 'performance',
+        title: 'Performance Issue',
+        description: 'Python code with O(n²) algorithm',
+        language: 'python',
+        issueType: 'performance',
+        code: 'for i in range(len(arr)):\n    for j in range(len(arr)):\n        if arr[i] == arr[j]:\n            print("duplicate")'
+      }
+    ];
+
+    uploader.setAttribute('samples', JSON.stringify(sampleCodes));
+
+    function logEvent(eventName, detail) {
+      const timestamp = new Date().toLocaleTimeString();
+      const logEntry = `[${timestamp}] ${eventName}:\n${JSON.stringify(detail, null, 2)}\n\n`;
+      eventLog.textContent = logEntry + eventLog.textContent;
+    }
+
+    // Listen for custom events
+    window.addEventListener('code-uploaded', (e) => {
+      logEvent('code-uploaded', {
+        filename: e.detail.filename,
+        language: e.detail.language,
+        codeLength: e.detail.code.length
+      });
+    });
+
+    window.addEventListener('sample-selected', (e) => {
+      logEvent('sample-selected', {
+        title: e.detail.sample.title,
+        language: e.detail.language,
+        codeLength: e.detail.code.length
+      });
+    });
+  </script>
+</body>
+</html>

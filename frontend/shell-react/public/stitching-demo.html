@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Stitching Effects Demo - Frankenstein's Séance</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 20px;
+      background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+      color: #e0e0e0;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    h1 {
+      text-align: center;
+      color: #ff6b35;
+      font-size: 2.5rem;
+      margin-bottom: 2rem;
+      text-shadow: 0 0 20px rgba(255, 107, 53, 0.5);
+    }
+
+    .demo-section {
+      background: rgba(255, 255, 255, 0.05);
+      border: 2px solid rgba(255, 107, 53, 0.3);
+      border-radius: 12px;
+      padding: 2rem;
+      margin-bottom: 3rem;
+      position: relative;
+    }
+
+    .demo-section h2 {
+      color: #ff6b35;
+      margin-top: 0;
+    }
+
+    /* Vertical Stitch Demo */
+    .vertical-stitch {
+      position: relative;
+      height: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .vertical-stitch::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 3px;
+      height: 100%;
+      background: repeating-linear-gradient(
+        0deg,
+        transparent,
+        transparent 6px,
+        rgba(255, 107, 53, 0.8) 6px,
+        rgba(255, 107, 53, 0.8) 12px
+      );
+      animation: stitchPulse 2s ease-in-out infinite;
+    }
+
+    @keyframes stitchPulse {
+      0%, 100% { opacity: 0.4; }
+      50% { opacity: 1; }
+    }
+
+    .vertical-stitch-label {
+      background: rgba(0, 0, 0, 0.8);
+      padding: 8px 16px;
+      border-radius: 4px;
+      font-size: 14px;
+      z-index: 1;
+    }
+
+    /* Component Border Demo */
+    .component-border {
+      border: 2px solid rgba(255, 107, 53, 0.4);
+      border-radius: 12px;
+      padding: 2rem;
+      box-shadow: 0 0 20px rgba(255, 107, 53, 0.2);
+      background: rgba(0, 0, 0, 0.3);
+      margin: 1rem 0;
+    }
+
+    /* Corner Stitches Demo */
+    .corner-stitches {
+      position: relative;
+      border: 2px dashed rgba(255, 107, 53, 0.3);
+      border-radius: 12px;
+      padding: 3rem 2rem;
+      margin: 2rem 0;
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    .corner-stitches::before {
+      content: '';
+      position: absolute;
+      top: -8px;
+      left: 20px;
+      width: 16px;
+      height: 16px;
+      background: 
+        linear-gradient(90deg, rgba(255, 107, 53, 0.8) 2px, transparent 2px),
+        linear-gradient(0deg, rgba(255, 107, 53, 0.8) 2px, transparent 2px);
+      background-size: 8px 8px;
+      border-radius: 50%;
+      box-shadow: 
+        0 0 10px rgba(255, 107, 53, 0.8),
+        60px 0 0 rgba(255, 107, 53, 0.6),
+        120px 0 0 rgba(255, 107, 53, 0.6),
+        180px 0 0 rgba(255, 107, 53, 0.4);
+      animation: stitchGlow 2s ease-in-out infinite;
+    }
+
+    @keyframes stitchGlow {
+      0%, 100% {
+        opacity: 0.6;
+        filter: brightness(1);
+      }
+      50% {
+        opacity: 1;
+        filter: brightness(1.5);
+      }
+    }
+
+    /* Full Example */
+    .full-example {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+
+    .component-box {
+      background: rgba(255, 255, 255, 0.05);
+      border: 2px solid rgba(255, 107, 53, 0.3);
+      border-radius: 12px;
+      padding: 2rem;
+      position: relative;
+      margin: 1rem 0;
+    }
+
+    .component-box::after {
+      content: '';
+      position: absolute;
+      bottom: -1.5rem;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 3px;
+      height: 1.5rem;
+      background: repeating-linear-gradient(
+        0deg,
+        transparent,
+        transparent 4px,
+        rgba(255, 107, 53, 0.6) 4px,
+        rgba(255, 107, 53, 0.6) 8px
+      );
+      animation: stitchPulse 2s ease-in-out infinite;
+    }
+
+    .component-box:last-child::after {
+      display: none;
+    }
+
+    .component-box::before {
+      content: '';
+      position: absolute;
+      top: -8px;
+      left: 20px;
+      width: 12px;
+      height: 12px;
+      background: 
+        linear-gradient(90deg, rgba(255, 107, 53, 0.8) 2px, transparent 2px),
+        linear-gradient(0deg, rgba(255, 107, 53, 0.8) 2px, transparent 2px);
+      background-size: 6px 6px;
+      border-radius: 50%;
+      box-shadow: 
+        0 0 8px rgba(255, 107, 53, 0.8),
+        40px 0 0 rgba(255, 107, 53, 0.6),
+        80px 0 0 rgba(255, 107, 53, 0.4);
+      animation: stitchGlow 2s ease-in-out infinite;
+    }
+
+    .badge {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      background: rgba(255, 107, 53, 0.2);
+      border: 1px solid rgba(255, 107, 53, 0.5);
+      color: #ff6b35;
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 600;
+    }
+
+    .legend {
+      background: rgba(0, 0, 0, 0.5);
+      border: 1px solid rgba(255, 107, 53, 0.3);
+      border-radius: 8px;
+      padding: 1.5rem;
+      margin-top: 2rem;
+    }
+
+    .legend h3 {
+      color: #ff6b35;
+      margin-top: 0;
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin: 0.75rem 0;
+    }
+
+    .legend-icon {
+      width: 30px;
+      height: 30px;
+      border-radius: 4px;
+      flex-shrink: 0;
+    }
+
+    .legend-icon.stitch {
+      background: repeating-linear-gradient(
+        0deg,
+        transparent,
+        transparent 3px,
+        rgba(255, 107, 53, 0.8) 3px,
+        rgba(255, 107, 53, 0.8) 6px
+      );
+    }
+
+    .legend-icon.bolt {
+      background: 
+        linear-gradient(90deg, rgba(255, 107, 53, 0.8) 2px, transparent 2px),
+        linear-gradient(0deg, rgba(255, 107, 53, 0.8) 2px, transparent 2px);
+      background-size: 8px 8px;
+      border-radius: 50%;
+      box-shadow: 0 0 10px rgba(255, 107, 53, 0.8);
+    }
+
+    .legend-icon.border {
+      border: 2px solid rgba(255, 107, 53, 0.6);
+      box-shadow: 0 0 10px rgba(255, 107, 53, 0.3);
+    }
+
+    .note {
+      background: rgba(255, 215, 0, 0.1);
+      border-left: 4px solid rgba(255, 215, 0, 0.6);
+      padding: 1rem;
+      margin: 1rem 0;
+      border-radius: 4px;
+    }
+
+    .note strong {
+      color: #ffd700;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>🧵 Stitching Effects Demo</h1>
+
+    <div class="note">
+      <strong>Note:</strong> This page demonstrates all the stitching effects used in Frankenstein's Séance. 
+      These effects visualize how different framework components are "stitched together" like Frankenstein's monster.
+    </div>
+
+    <!-- Vertical Stitch Demo -->
+    <div class="demo-section">
+      <h2>1. Vertical Stitching Lines</h2>
+      <p>These connect components vertically, showing they're stitched together:</p>
+      <div class="vertical-stitch">
+        <span class="vertical-stitch-label">← Pulsing Vertical Stitch</span>
+      </div>
+      <p><em>Look for the pulsing dashed line in the center</em></p>
+    </div>
+
+    <!-- Component Border Demo -->
+    <div class="demo-section">
+      <h2>2. Component Borders</h2>
+      <p>Web components have glowing borders to show they're separate pieces:</p>
+      <div class="component-border">
+        <strong>Component Content</strong>
+        <p>This border glows subtly and shows this is a stitched-in component.</p>
+      </div>
+    </div>
+
+    <!-- Corner Stitches Demo -->
+    <div class="demo-section">
+      <h2>3. Corner Stitch Bolts</h2>
+      <p>Decorative "bolts" at corners emphasize the Frankenstein theme:</p>
+      <div class="corner-stitches">
+        <strong>Look at the top-left corner</strong>
+        <p>You should see 4 glowing circular "bolts" with a cross-hatch pattern.</p>
+      </div>
+    </div>
+
+    <!-- Full Example -->
+    <div class="demo-section">
+      <h2>4. Complete Example</h2>
+      <p>Here's how it all looks together with multiple components:</p>
+      
+      <div class="full-example">
+        <div class="component-box">
+          <span class="badge">Vue.js</span>
+          <strong>Header Component</strong>
+          <p>Built with Vue 3, compiled to Web Component</p>
+        </div>
+
+        <div class="component-box">
+          <span class="badge">Svelte</span>
+          <strong>Uploader Component</strong>
+          <p>Built with Svelte 4, compiled to Web Component</p>
+        </div>
+
+        <div class="component-box">
+          <span class="badge">Angular</span>
+          <strong>Personas Component</strong>
+          <p>Built with Angular 17, compiled to Web Component</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Legend -->
+    <div class="legend">
+      <h3>Visual Elements Legend</h3>
+      
+      <div class="legend-item">
+        <div class="legend-icon stitch"></div>
+        <div>
+          <strong>Vertical Stitches</strong> - Dashed lines connecting components
+        </div>
+      </div>
+
+      <div class="legend-item">
+        <div class="legend-icon bolt"></div>
+        <div>
+          <strong>Stitch Bolts</strong> - Circular decorative elements at corners
+        </div>
+      </div>
+
+      <div class="legend-item">
+        <div class="legend-icon border"></div>
+        <div>
+          <strong>Component Borders</strong> - Glowing borders around web components
+        </div>
+      </div>
+    </div>
+
+    <div class="note" style="margin-top: 2rem;">
+      <strong>In the actual app:</strong> These effects are more subtle and blend with the spooky laboratory theme. 
+      They pulse and glow to create an animated "living" feel, as if the components are held together by magical stitches.
+    </div>
+  </div>
+</body>
+</html>

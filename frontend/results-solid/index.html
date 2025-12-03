@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Solid.js Results Panel - Development</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+      background: linear-gradient(135deg, #0f0f1e 0%, #1a1a2e 100%);
+      min-height: 100vh;
+      padding: 2rem;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    h1 {
+      color: #76a9fa;
+      text-align: center;
+      margin-bottom: 2rem;
+      font-size: 2.5rem;
+      text-shadow: 0 0 20px rgba(118, 169, 250, 0.5);
+    }
+
+    .controls {
+      background: rgba(255, 255, 255, 0.05);
+      padding: 1.5rem;
+      border-radius: 12px;
+      margin-bottom: 2rem;
+      border: 1px solid rgba(118, 169, 250, 0.3);
+    }
+
+    .controls h2 {
+      color: #76a9fa;
+      margin-bottom: 1rem;
+      font-size: 1.3rem;
+    }
+
+    .button-group {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    button {
+      padding: 0.75rem 1.5rem;
+      background: linear-gradient(135deg, #76a9fa 0%, #5a8fd8 100%);
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 1rem;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 12px rgba(118, 169, 250, 0.3);
+    }
+
+    button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(118, 169, 250, 0.4);
+    }
+
+    button:active {
+      transform: translateY(0);
+    }
+
+    .component-wrapper {
+      margin-top: 2rem;
+    }
+
+    .info {
+      background: rgba(118, 169, 250, 0.1);
+      border: 1px solid rgba(118, 169, 250, 0.3);
+      border-radius: 8px;
+      padding: 1rem;
+      margin-bottom: 2rem;
+      color: #d1d5db;
+    }
+
+    .info code {
+      background: rgba(0, 0, 0, 0.3);
+      padding: 0.2rem 0.5rem;
+      border-radius: 4px;
+      color: #76a9fa;
+      font-family: 'Courier New', monospace;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>🔮 Solid.js Results Panel Component</h1>
+    
+    <div class="info">
+      <p><strong>Web Component Tag:</strong> <code>&lt;solid-results&gt;</code></p>
+      <p><strong>Framework:</strong> Solid.js with solid-element</p>
+      <p><strong>Purpose:</strong> Display AI synthesis and prioritized recommendations</p>
+    </div>
+
+    <div class="controls">
+      <h2>Test Controls</h2>
+      <div class="button-group">
+        <button onclick="showLoading()">Show Loading</button>
+        <button onclick="showEmpty()">Show Empty</button>
+        <button onclick="showBasicSynthesis()">Show Basic Synthesis</button>
+        <button onclick="showFullResults()">Show Full Results</button>
+        <button onclick="showWithRecommendations()">Show With Recommendations</button>
+      </div>
+    </div>
+
+    <div class="component-wrapper">
+      <solid-results id="results"></solid-results>
+    </div>
+  </div>
+
+  <script type="module" src="/src/main.ts"></script>
+  <script>
+    // Wait for the custom element to be defined
+    let resultsElement;
+    
+    customElements.whenDefined('solid-results').then(() => {
+      resultsElement = document.getElementById('results');
+      console.log('✅ solid-results component is ready!');
+      
+      // Show initial loading state after a brief delay
+      setTimeout(() => {
+        showLoading();
+        setTimeout(() => {
+          showFullResults();
+        }, 2000);
+      }, 500);
+    });
+
+    function showLoading() {
+      if (!resultsElement) {
+        console.warn('Component not ready yet');
+        return;
+      }
+      console.log('Setting loading state...');
+      resultsElement.setAttribute('loading', 'true');
+      resultsElement.removeAttribute('synthesis');
+      resultsElement.removeAttribute('recommendations');
+    }
+
+    function showEmpty() {
+      if (!resultsElement) {
+        console.warn('Component not ready yet');
+        return;
+      }
+      console.log('Setting empty state...');
+      resultsElement.setAttribute('loading', 'false');
+      resultsElement.removeAttribute('synthesis');
+      resultsElement.removeAttribute('recommendations');
+    }
+
+    function showBasicSynthesis() {
+      if (!resultsElement) {
+        console.warn('Component not ready yet');
+        return;
+      }
+      console.log('Setting basic synthesis...');
+      const synthesis = {
+        summary: "After analyzing your code through multiple programming paradigms, we've identified several key areas for improvement. The code shows promise but could benefit from better error handling and more efficient algorithms.",
+        commonThemes: [],
+        uniqueInsights: [],
+        finalVerdict: "Focus on implementing proper error handling and optimizing the main algorithm. These changes will significantly improve code quality and performance."
+      };
+
+      resultsElement.setAttribute('loading', 'false');
+      resultsElement.setAttribute('synthesis', JSON.stringify(synthesis));
+      resultsElement.removeAttribute('recommendations');
+    }
+
+    function showFullResults() {
+      if (!resultsElement) {
+        console.warn('Component not ready yet');
+        return;
+      }
+      console.log('Setting full results...');
+      const synthesis = {
+        summary: "The legendary programmers have spoken! Your code demonstrates solid fundamentals, but there's room for improvement in several areas. Grace Hopper emphasizes the need for better documentation, Dennis Ritchie suggests simplifying the logic, and Graydon Hoare points out potential memory safety concerns.",
+        commonThemes: [
+          "All reviewers agree that error handling needs improvement",
+          "Code readability could be enhanced with better variable names",
+          "The main algorithm has optimization opportunities"
+        ],
+        uniqueInsights: [
+          "Grace Hopper (1960s): 'Your debugging approach is sound, but add more descriptive comments for future maintainers'",
+          "Dennis Ritchie (1970s): 'This code is doing too much. Break it into smaller, focused functions'",
+          "Graydon Hoare (2010s): 'Consider using ownership patterns to prevent potential memory leaks'"
+        ],
+        codeExample: `// Improved version with better error handling
+function processData(input) {
+  if (!input || !Array.isArray(input)) {
+    throw new Error('Invalid input: expected array');
+  }
+  
+  return input
+    .filter(item => item !== null)
+    .map(item => transform(item));
+}`,
+        finalVerdict: "Your code is on the right track! Implement the suggested improvements in order of priority: 1) Add comprehensive error handling, 2) Refactor for simplicity, 3) Optimize the core algorithm. These changes will elevate your code from good to excellent."
+      };
+
+      resultsElement.setAttribute('loading', 'false');
+      resultsElement.setAttribute('synthesis', JSON.stringify(synthesis));
+      resultsElement.removeAttribute('recommendations');
+    }
+
+    function showWithRecommendations() {
+      if (!resultsElement) {
+        console.warn('Component not ready yet');
+        return;
+      }
+      console.log('Setting results with recommendations...');
+      const synthesis = {
+        summary: "Comprehensive analysis complete! The spirits have identified critical improvements that will transform your code quality.",
+        commonThemes: [
+          "Error handling is insufficient across the codebase",
+          "Performance bottlenecks in nested loops",
+          "Security vulnerabilities in input validation"
+        ],
+        uniqueInsights: [
+          "Modern practices suggest using async/await patterns",
+          "Legacy code patterns detected that should be modernized",
+          "Memory management could be more efficient"
+        ],
+        codeExample: `// Recommended pattern
+async function fetchAndProcess(url) {
+  try {
+    const response = await fetch(url);
+    const data = await response.json();
+    return processData(data);
+  } catch (error) {
+    console.error('Processing failed:', error);
+    throw new Error('Failed to fetch and process data');
+  }
+}`,
+        finalVerdict: "Excellent foundation! Address the critical and high-priority items first, then work through the medium-priority improvements. Your code will be production-ready after these changes."
+      };
+
+      const recommendations = [
+        {
+          priority: 1,
+          title: "Implement Comprehensive Error Handling",
+          description: "Add try-catch blocks around all async operations and validate all user inputs before processing. This will prevent crashes and improve user experience.",
+          impact: "critical"
+        },
+        {
+          priority: 2,
+          title: "Fix SQL Injection Vulnerability",
+          description: "Replace string concatenation in SQL queries with parameterized queries. This is a critical security issue that must be addressed immediately.",
+          impact: "critical"
+        },
+        {
+          priority: 3,
+          title: "Optimize Nested Loop Performance",
+          description: "The O(n²) algorithm in the data processing function can be optimized to O(n log n) using a hash map. This will significantly improve performance for large datasets.",
+          impact: "high"
+        },
+        {
+          priority: 4,
+          title: "Modernize Callback Pattern",
+          description: "Convert callback-based code to async/await for better readability and error handling. This aligns with modern JavaScript best practices.",
+          impact: "medium"
+        },
+        {
+          priority: 5,
+          title: "Add Input Validation",
+          description: "Implement validation for all function parameters to catch errors early and provide better error messages to users.",
+          impact: "medium"
+        }
+      ];
+
+      resultsElement.setAttribute('loading', 'false');
+      resultsElement.setAttribute('synthesis', JSON.stringify(synthesis));
+      resultsElement.setAttribute('recommendations', JSON.stringify(recommendations));
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,294 @@
+/* App Component Specific Styles - Clean Version with Authentic Stitches */
+
+/* Error Banner */
+.error-banner {
+  background: rgba(220, 53, 69, 0.2);
+  border: 1px solid rgba(220, 53, 69, 0.5);
+  border-radius: 8px;
+  padding: 1rem 1.5rem;
+  margin-bottom: 2rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  animation: slideDown 0.3s ease-out;
+}
+
+@keyframes slideDown {
+  from { transform: translateY(-20px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+.error-icon {
+  font-size: 1.5rem;
+}
+
+.error-message {
+  flex: 1;
+  color: #ffcccb;
+}
+
+.error-close {
+  background: none;
+  border: none;
+  color: #ffcccb;
+  font-size: 1.5rem;
+  cursor: pointer;
+  padding: 0;
+  width: 30px;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 4px;
+  transition: background 0.2s;
+}
+
+.error-close:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+/* Section Styles */
+.section-title {
+  font-size: 1.8rem;
+  font-weight: 600;
+  color: #ff6b35;
+  margin: 0 0 1.5rem 0;
+  text-align: center;
+  letter-spacing: 1px;
+}
+
+/* AUTHENTIC FRANKENSTEIN STITCHES - Dashed borders with circular knots */
+
+/* Uploader Section */
+.uploader-section {
+  background: rgba(255, 255, 255, 0.05);
+  border: 4px dashed rgba(255, 107, 53, 0.7);
+  border-radius: 12px;
+  padding: 2rem;
+  backdrop-filter: blur(10px);
+  position: relative;
+  transition: all 0.3s ease;
+  margin: 3rem 0;
+  
+  /* Circular stitch knots at corners and intervals */
+  box-shadow:
+    /* Corner knots */
+    -8px -8px 0 4px rgba(255, 107, 53, 0.9),
+    calc(100% + 8px) -8px 0 4px rgba(255, 107, 53, 0.9),
+    -8px calc(100% + 8px) 0 4px rgba(255, 107, 53, 0.9),
+    calc(100% + 8px) calc(100% + 8px) 0 4px rgba(255, 107, 53, 0.9),
+    /* Glow */
+    0 0 30px rgba(255, 107, 53, 0.3),
+    inset 0 0 20px rgba(255, 107, 53, 0.1);
+}
+
+.uploader-section:hover {
+  border-color: rgba(255, 107, 53, 0.9);
+  box-shadow:
+    -8px -8px 0 4px rgba(255, 107, 53, 1),
+    calc(100% + 8px) -8px 0 4px rgba(255, 107, 53, 1),
+    -8px calc(100% + 8px) 0 4px rgba(255, 107, 53, 1),
+    calc(100% + 8px) calc(100% + 8px) 0 4px rgba(255, 107, 53, 1),
+    0 0 40px rgba(255, 107, 53, 0.5),
+    inset 0 0 20px rgba(255, 107, 53, 0.2);
+}
+
+/* Progress Section */
+.progress-section {
+  background: rgba(255, 255, 255, 0.05);
+  border: 4px dashed rgba(255, 107, 53, 0.7);
+  border-radius: 12px;
+  padding: 2rem;
+  backdrop-filter: blur(10px);
+  position: relative;
+  margin: 3rem 0;
+  animation: fadeInGlow 0.5s ease-in;
+  
+  box-shadow:
+    -8px -8px 0 4px rgba(255, 107, 53, 0.9),
+    calc(100% + 8px) -8px 0 4px rgba(255, 107, 53, 0.9),
+    -8px calc(100% + 8px) 0 4px rgba(255, 107, 53, 0.9),
+    calc(100% + 8px) calc(100% + 8px) 0 4px rgba(255, 107, 53, 0.9),
+    0 0 30px rgba(255, 107, 53, 0.3),
+    inset 0 0 20px rgba(255, 107, 53, 0.1);
+}
+
+@keyframes fadeInGlow {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Personas Section */
+.personas-section {
+  background: rgba(255, 255, 255, 0.05);
+  border: 4px dashed rgba(255, 107, 53, 0.7);
+  border-radius: 12px;
+  padding: 2rem;
+  backdrop-filter: blur(10px);
+  position: relative;
+  margin: 3rem 0;
+  animation: fadeInGlow 0.5s ease-in;
+  
+  box-shadow:
+    -8px -8px 0 4px rgba(255, 107, 53, 0.9),
+    calc(100% + 8px) -8px 0 4px rgba(255, 107, 53, 0.9),
+    -8px calc(100% + 8px) 0 4px rgba(255, 107, 53, 0.9),
+    calc(100% + 8px) calc(100% + 8px) 0 4px rgba(255, 107, 53, 0.9),
+    0 0 30px rgba(255, 107, 53, 0.3),
+    inset 0 0 20px rgba(255, 107, 53, 0.1);
+}
+
+.personas-section:hover {
+  border-color: rgba(255, 107, 53, 0.9);
+  box-shadow:
+    -8px -8px 0 4px rgba(255, 107, 53, 1),
+    calc(100% + 8px) -8px 0 4px rgba(255, 107, 53, 1),
+    -8px calc(100% + 8px) 0 4px rgba(255, 107, 53, 1),
+    calc(100% + 8px) calc(100% + 8px) 0 4px rgba(255, 107, 53, 1),
+    0 0 40px rgba(255, 107, 53, 0.5),
+    inset 0 0 20px rgba(255, 107, 53, 0.2);
+}
+
+/* Synthesis Section - GOLD stitches */
+.synthesis-section {
+  background: rgba(255, 255, 255, 0.05);
+  border: 4px dashed rgba(255, 215, 0, 0.7);
+  border-radius: 12px;
+  padding: 2rem;
+  backdrop-filter: blur(10px);
+  position: relative;
+  margin: 3rem 0;
+  animation: fadeInGlow 0.5s ease-in;
+  
+  box-shadow:
+    -8px -8px 0 4px rgba(255, 215, 0, 0.9),
+    calc(100% + 8px) -8px 0 4px rgba(255, 215, 0, 0.9),
+    -8px calc(100% + 8px) 0 4px rgba(255, 215, 0, 0.9),
+    calc(100% + 8px) calc(100% + 8px) 0 4px rgba(255, 215, 0, 0.9),
+    0 0 30px rgba(255, 215, 0, 0.3),
+    inset 0 0 20px rgba(255, 215, 0, 0.1);
+}
+
+.synthesis-section:hover {
+  border-color: rgba(255, 215, 0, 0.9);
+  box-shadow:
+    -8px -8px 0 4px rgba(255, 215, 0, 1),
+    calc(100% + 8px) -8px 0 4px rgba(255, 215, 0, 1),
+    -8px calc(100% + 8px) 0 4px rgba(255, 215, 0, 1),
+    calc(100% + 8px) calc(100% + 8px) 0 4px rgba(255, 215, 0, 1),
+    0 0 40px rgba(255, 215, 0, 0.5),
+    inset 0 0 20px rgba(255, 215, 0, 0.2);
+}
+
+/* Placeholders */
+.placeholder-uploader,
+.placeholder-personas,
+.placeholder-synthesis {
+  text-align: center;
+  padding: 3rem 2rem;
+  color: #a0a0a0;
+}
+
+.placeholder-uploader p:first-child,
+.placeholder-personas p:first-child,
+.placeholder-synthesis p:first-child {
+  font-size: 1.2rem;
+  margin-bottom: 0.5rem;
+}
+
+.placeholder-note {
+  font-size: 0.9rem;
+  font-style: italic;
+  color: #707070;
+}
+
+/* Web Component Styles */
+vue-header,
+svelte-uploader,
+angular-personas,
+solid-results {
+  display: block;
+  width: 100%;
+  position: relative;
+}
+
+vue-header {
+  margin-bottom: 2rem;
+}
+
+svelte-uploader {
+  min-height: 200px;
+}
+
+angular-personas {
+  min-height: 300px;
+}
+
+solid-results {
+  min-height: 250px;
+}
+
+/* Component Loading Animation - Sequential */
+vue-header {
+  animation: componentAppear 0.6s ease-out 0.1s backwards;
+}
+
+svelte-uploader {
+  animation: componentAppear 0.6s ease-out 0.2s backwards;
+}
+
+angular-personas {
+  animation: componentAppear 0.6s ease-out 0.3s backwards;
+}
+
+solid-results {
+  animation: componentAppear 0.6s ease-out 0.4s backwards;
+}
+
+@keyframes componentAppear {
+  from {
+    opacity: 0;
+    transform: translateY(30px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .uploader-section,
+  .personas-section,
+  .synthesis-section,
+  .progress-section {
+    padding: 1.5rem 1rem;
+    margin: 2rem 0;
+  }
+}
+
+/* Accessibility - Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  vue-header,
+  svelte-uploader,
+  angular-personas,
+  solid-results,
+  .uploader-section,
+  .personas-section,
+  .synthesis-section,
+  .progress-section {
+    animation: none !important;
+  }
+  
+  .uploader-section:hover,
+  .personas-section:hover,
+  .synthesis-section:hover {
+    transform: none !important;
+  }
+}

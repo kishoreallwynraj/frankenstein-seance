@@ -1,0 +1,24 @@
+{
+  "enabled": true,
+  "name": "Build Lambda Functions",
+  "description": "Automatically builds all Lambda functions (history-handler, orchestrator, upload-handler) when their TypeScript source files are modified",
+  "version": "1",
+  "when": {
+    "type": "userTriggered",
+    "patterns": [
+      "backend/history-handler/src/**/*.ts",
+      "backend/orchestrator/src/**/*.ts",
+      "backend/upload-handler/src/**/*.ts",
+      "backend/history-handler/package.json",
+      "backend/orchestrator/package.json",
+      "backend/upload-handler/package.json",
+      "backend/history-handler/tsconfig.json",
+      "backend/orchestrator/tsconfig.json",
+      "backend/upload-handler/tsconfig.json"
+    ]
+  },
+  "then": {
+    "type": "askAgent",
+    "prompt": "Lambda function source files have been modified. Build all three Lambda functions (history-handler, orchestrator, and upload-handler) by running npm install and npm run build in each of their directories: backend/history-handler, backend/orchestrator, and backend/upload-handler. Ensure all TypeScript files are compiled successfully and the dist folders are updated. Report any build errors or warnings."
+  }
+}

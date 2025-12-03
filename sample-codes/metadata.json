@@ -1,0 +1,298 @@
+{
+  "samples": [
+    {
+      "id": "memory-leak",
+      "filename": "memory-leak.py",
+      "title": "Memory Leak Example",
+      "language": "python",
+      "description": "Python code with unclosed file handles and resource leaks. Demonstrates common memory management issues.",
+      "issueType": "memory_leak",
+      "difficulty": "medium",
+      "expectedIssues": [
+        {
+          "type": "resource_leak",
+          "severity": "high",
+          "description": "File handles opened but never closed",
+          "lineNumbers": [7, 18, 28, 44],
+          "fix": "Use context managers (with statement) for file operations"
+        },
+        {
+          "type": "memory_leak",
+          "severity": "high",
+          "description": "Class holds file handle without cleanup mechanism",
+          "lineNumbers": [44, 45],
+          "fix": "Implement __enter__ and __exit__ methods or use context manager protocol"
+        },
+        {
+          "type": "best_practice",
+          "severity": "medium",
+          "description": "Missing exception handling for file operations",
+          "lineNumbers": [7, 18, 28],
+          "fix": "Add try-except blocks or use context managers which handle exceptions"
+        }
+      ],
+      "learningPoints": [
+        "Always close file handles after use",
+        "Use context managers (with statement) for resource management",
+        "Implement __enter__ and __exit__ for custom resource classes",
+        "Consider using pathlib for modern file handling"
+      ]
+    },
+    {
+      "id": "sql-injection",
+      "filename": "sql-injection.js",
+      "title": "SQL Injection Vulnerability",
+      "language": "javascript",
+      "description": "Node.js code with SQL injection vulnerabilities. Shows dangerous query construction patterns.",
+      "issueType": "security",
+      "difficulty": "high",
+      "expectedIssues": [
+        {
+          "type": "security_vulnerability",
+          "severity": "critical",
+          "description": "SQL injection via string concatenation",
+          "lineNumbers": [17, 28, 39, 50, 61, 72],
+          "fix": "Use parameterized queries or prepared statements"
+        },
+        {
+          "type": "security_vulnerability",
+          "severity": "critical",
+          "description": "Template literals don't prevent SQL injection",
+          "lineNumbers": [28],
+          "fix": "Use query placeholders: connection.query('SELECT * FROM users WHERE email = ? AND password = ?', [email, password])"
+        },
+        {
+          "type": "security_vulnerability",
+          "severity": "critical",
+          "description": "Dynamic ORDER BY allows arbitrary SQL",
+          "lineNumbers": [39],
+          "fix": "Whitelist allowed sort columns and validate input"
+        },
+        {
+          "type": "security_vulnerability",
+          "severity": "critical",
+          "description": "Dynamic table name allows arbitrary table access",
+          "lineNumbers": [72],
+          "fix": "Whitelist allowed table names or use ORM"
+        }
+      ],
+      "learningPoints": [
+        "Never concatenate user input into SQL queries",
+        "Use parameterized queries with placeholders",
+        "Validate and whitelist dynamic SQL components",
+        "Consider using an ORM for safer database access",
+        "Template literals are NOT safe for SQL queries"
+      ]
+    },
+    {
+      "id": "performance-issue",
+      "filename": "performance-issue.py",
+      "title": "Performance Issues (O(n²))",
+      "language": "python",
+      "description": "Python code with O(n²) algorithms and inefficient patterns. Shows common performance bottlenecks.",
+      "issueType": "performance",
+      "difficulty": "medium",
+      "expectedIssues": [
+        {
+          "type": "performance",
+          "severity": "high",
+          "description": "O(n²) nested loop for finding duplicates",
+          "lineNumbers": [9, 10],
+          "fix": "Use set to track seen items: seen = set(); duplicates = [x for x in numbers if x in seen or seen.add(x)]"
+        },
+        {
+          "type": "performance",
+          "severity": "high",
+          "description": "O(n²) due to 'in' check on list in loop",
+          "lineNumbers": [23],
+          "fix": "Use set for O(1) lookups: seen = set(); result = [x for x in items if x not in seen and not seen.add(x)]"
+        },
+        {
+          "type": "performance",
+          "severity": "high",
+          "description": "Nested loops create O(n*m) complexity",
+          "lineNumbers": [34, 35],
+          "fix": "Convert one list to set for O(1) lookups: set2 = set(list2); common = [x for x in list1 if x in set2]"
+        },
+        {
+          "type": "performance",
+          "severity": "medium",
+          "description": "String concatenation in loop is O(n²)",
+          "lineNumbers": [63],
+          "fix": "Use join: ' '.join(words)"
+        },
+        {
+          "type": "performance",
+          "severity": "high",
+          "description": "Using count() in loop is O(n²)",
+          "lineNumbers": [113],
+          "fix": "Use Counter from collections: from collections import Counter; frequencies = Counter(self.data)"
+        },
+        {
+          "type": "algorithm",
+          "severity": "medium",
+          "description": "Bubble sort is O(n²), use built-in sort",
+          "lineNumbers": [82],
+          "fix": "Use arr.sort() or sorted(arr) which is O(n log n)"
+        }
+      ],
+      "learningPoints": [
+        "Use sets for O(1) membership testing instead of lists",
+        "Avoid nested loops when possible",
+        "Use built-in functions like sorted() instead of implementing sorting",
+        "Use str.join() instead of concatenating strings in loops",
+        "Use collections.Counter for frequency counting",
+        "Profile code to identify bottlenecks"
+      ]
+    },
+    {
+      "id": "code-smell",
+      "filename": "code-smell.js",
+      "title": "Code Smells (Callback Hell)",
+      "language": "javascript",
+      "description": "JavaScript code with deeply nested callbacks and poor structure. Shows common code smells.",
+      "issueType": "code_smell",
+      "difficulty": "medium",
+      "expectedIssues": [
+        {
+          "type": "code_smell",
+          "severity": "high",
+          "description": "Callback hell - deeply nested callbacks (Pyramid of Doom)",
+          "lineNumbers": [14, 20, 26, 35, 42],
+          "fix": "Use Promises or async/await to flatten the callback structure"
+        },
+        {
+          "type": "code_smell",
+          "severity": "high",
+          "description": "Deeply nested if statements (arrow anti-pattern)",
+          "lineNumbers": [62, 63, 64, 65, 66, 67, 68, 69, 70],
+          "fix": "Use early returns or guard clauses to reduce nesting"
+        },
+        {
+          "type": "code_smell",
+          "severity": "high",
+          "description": "Function does too many things (God function)",
+          "lineNumbers": [103],
+          "fix": "Split into smaller functions: validateEmail, validatePassword, createUser, etc."
+        },
+        {
+          "type": "code_smell",
+          "severity": "medium",
+          "description": "Magic numbers without explanation",
+          "lineNumbers": [165, 167, 169, 171],
+          "fix": "Extract to named constants: const LIGHT_PACKAGE_RATE = 0.5"
+        },
+        {
+          "type": "code_smell",
+          "severity": "medium",
+          "description": "Duplicate code in multiple functions",
+          "lineNumbers": [178, 189, 200],
+          "fix": "Extract common logic to shared function"
+        }
+      ],
+      "learningPoints": [
+        "Use async/await instead of nested callbacks",
+        "Use early returns to reduce nesting",
+        "Keep functions small and focused (Single Responsibility)",
+        "Extract magic numbers to named constants",
+        "DRY principle - Don't Repeat Yourself",
+        "Use guard clauses for validation"
+      ]
+    },
+    {
+      "id": "legacy-code",
+      "filename": "legacy-code.py",
+      "title": "Legacy Python Patterns",
+      "language": "python",
+      "description": "Python code using old-style patterns that should be modernized. Shows evolution of Python best practices.",
+      "issueType": "legacy_patterns",
+      "difficulty": "easy",
+      "expectedIssues": [
+        {
+          "type": "legacy_pattern",
+          "severity": "low",
+          "description": "Using old % string formatting instead of f-strings",
+          "lineNumbers": [9],
+          "fix": "Use f-strings: f'Name: {name}, Age: {age}, Email: {email}'"
+        },
+        {
+          "type": "legacy_pattern",
+          "severity": "medium",
+          "description": "Not using context managers for file operations",
+          "lineNumbers": [14, 15, 16],
+          "fix": "Use with statement: with open(filename, 'r') as file: data = file.read()"
+        },
+        {
+          "type": "bug",
+          "severity": "high",
+          "description": "Mutable default argument - dangerous bug!",
+          "lineNumbers": [21],
+          "fix": "Use None as default: def add_item_to_list(item, items=None): items = items if items is not None else []"
+        },
+        {
+          "type": "legacy_pattern",
+          "severity": "low",
+          "description": "Not using @property decorator for getters/setters",
+          "lineNumbers": [33, 36, 39, 42],
+          "fix": "Use @property decorator for Pythonic attribute access"
+        },
+        {
+          "type": "legacy_pattern",
+          "severity": "low",
+          "description": "Not using list comprehension",
+          "lineNumbers": [48, 49, 50, 51],
+          "fix": "Use list comprehension: return [num for num in numbers if num % 2 == 0]"
+        },
+        {
+          "type": "legacy_pattern",
+          "severity": "low",
+          "description": "Not using enumerate()",
+          "lineNumbers": [56, 57, 58, 59, 60],
+          "fix": "Use enumerate: for index, item in enumerate(items): print(f'{index}: {item}')"
+        },
+        {
+          "type": "legacy_pattern",
+          "severity": "low",
+          "description": "Using type() instead of isinstance()",
+          "lineNumbers": [119, 121, 123],
+          "fix": "Use isinstance: if isinstance(value, int)"
+        },
+        {
+          "type": "legacy_pattern",
+          "severity": "medium",
+          "description": "Not using dataclasses for simple data containers",
+          "lineNumbers": [159],
+          "fix": "Use @dataclass decorator from dataclasses module"
+        },
+        {
+          "type": "security",
+          "severity": "critical",
+          "description": "Using exec() - security risk",
+          "lineNumbers": [139],
+          "fix": "Avoid exec() entirely, redesign to not need dynamic code execution"
+        }
+      ],
+      "learningPoints": [
+        "Use f-strings for string formatting (Python 3.6+)",
+        "Always use context managers (with statement) for resources",
+        "Never use mutable default arguments",
+        "Use @property for Pythonic getters/setters",
+        "Prefer list comprehensions over manual loops",
+        "Use enumerate() instead of manual counters",
+        "Use isinstance() for type checking",
+        "Use dataclasses for simple data containers (Python 3.7+)",
+        "Use pathlib instead of os.path (Python 3.4+)",
+        "Avoid exec() and eval() for security"
+      ]
+    }
+  ],
+  "metadata": {
+    "version": "1.0.0",
+    "created": "2024-11-24",
+    "description": "Sample code files for Frankenstein's Séance demo",
+    "purpose": "Provide quick demo examples with known issues for AI analysis",
+    "totalSamples": 5,
+    "languages": ["python", "javascript"],
+    "categories": ["memory_leak", "security", "performance", "code_smell", "legacy_patterns"]
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "enabled": true,
+  "name": "Source Code Documentation Sync",
+  "description": "Monitors all source files (TypeScript, Python, Rust, JavaScript, Vue, Svelte, Angular) and configuration files in the repository. When changes are detected, triggers the AI agent to update relevant documentation in README.md or the /docs folder to keep documentation in sync with code changes.",
+  "version": "1",
+  "when": {
+    "type": "fileEdited",
+    "patterns": [
+      "**/*.ts",
+      "**/*.tsx",
+      "**/*.js",
+      "**/*.jsx",
+      "**/*.py",
+      "**/*.rs",
+      "**/*.vue",
+      "**/*.svelte",
+      "**/package.json",
+      "**/tsconfig.json",
+      "**/Cargo.toml",
+      "**/requirements.txt",
+      "**/*.config.ts",
+      "**/*.config.js"
+    ]
+  },
+  "then": {
+    "type": "askAgent",
+    "prompt": "Source code files have been modified. Please review the changes and update the documentation accordingly:\n\n1. Analyze what changed in the source files\n2. Determine if README.md needs updates (for high-level changes, API changes, setup instructions)\n3. Check if there are specific documentation files in /docs folders that need updates\n4. Update the relevant documentation to reflect:\n   - New features or components\n   - Changed APIs or interfaces\n   - Modified setup/installation steps\n   - Updated architecture or design patterns\n   - New dependencies or requirements\n5. Ensure documentation remains accurate, clear, and helpful\n\nFocus on keeping documentation synchronized with the actual implementation."
+  }
+}

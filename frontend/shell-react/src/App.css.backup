@@ -1,0 +1,690 @@
+/* App Component Specific Styles */
+
+/* Error Banner */
+.error-banner {
+  background: rgba(220, 53, 69, 0.2);
+  border: 1px solid rgba(220, 53, 69, 0.5);
+  border-radius: 8px;
+  padding: 1rem 1.5rem;
+  margin-bottom: 2rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  animation: slideDown 0.3s ease-out;
+}
+
+@keyframes slideDown {
+  from { transform: translateY(-20px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+.error-icon {
+  font-size: 1.5rem;
+}
+
+.error-message {
+  flex: 1;
+  color: #ffcccb;
+}
+
+.error-close {
+  background: none;
+  border: none;
+  color: #ffcccb;
+  font-size: 1.5rem;
+  cursor: pointer;
+  padding: 0;
+  width: 30px;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 4px;
+  transition: background 0.2s;
+}
+
+.error-close:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+/* Section Styles */
+.section-title {
+  font-size: 1.8rem;
+  font-weight: 600;
+  color: #ff6b35;
+  margin: 0 0 1.5rem 0;
+  text-align: center;
+  letter-spacing: 1px;
+}
+
+/* Uploader Section with AUTHENTIC Frankenstein stitches */
+.uploader-section {
+  background: rgba(255, 255, 255, 0.05);
+  border: 3px dashed rgba(255, 107, 53, 0.8);
+  border-radius: 12px;
+  padding: 2rem;
+  backdrop-filter: blur(10px);
+  position: relative;
+  transition: all 0.3s ease;
+  margin: 3rem 0;
+  
+  /* Dashed border for stitch thread */
+  border-style: dashed;
+  border-width: 3px;
+  border-color: rgba(255, 107, 53, 0.8);
+  
+  /* Stitch knots using radial-gradient background */
+  background-image:
+    /* Top knots */
+    radial-gradient(circle at 40px 0, rgba(255, 107, 53, 0.9) 6px, transparent 6px),
+    radial-gradient(circle at 120px 0, rgba(255, 107, 53, 0.9) 6px, transparent 6px),
+    radial-gradient(circle at 200px 0, rgba(255, 107, 53, 0.9) 6px, transparent 6px),
+    radial-gradient(circle at 280px 0, rgba(255, 107, 53, 0.9) 6px, transparent 6px),
+    radial-gradient(circle at 360px 0, rgba(255, 107, 53, 0.9) 6px, transparent 6px),
+    radial-gradient(circle at 440px 0, rgba(255, 107, 53, 0.9) 6px, transparent 6px),
+    radial-gradient(circle at 520px 0, rgba(255, 107, 53, 0.9) 6px, transparent 6px),
+    radial-gradient(circle at 600px 0, rgba(255, 107, 53, 0.9) 6px, transparent 6px),
+    /* Bottom knots */
+    radial-gradient(circle at 40px 100%, rgba(255, 107, 53, 0.9) 6px, transparent 6px),
+    radial-gradient(circle at 120px 100%, rgba(255, 107, 53, 0.9) 6px, transparent 6px),
+    radial-gradient(circle at 200px 100%, rgba(255, 107, 53, 0.9) 6px, transparent 6px),
+    radial-gradient(circle at 280px 100%, rgba(255, 107, 53, 0.9) 6px, transparent 6px),
+    radial-gradient(circle at 360px 100%, rgba(255, 107, 53, 0.9) 6px, transparent 6px),
+    radial-gradient(circle at 440px 100%, rgba(255, 107, 53, 0.9) 6px, transparent 6px),
+    radial-gradient(circle at 520px 100%, rgba(255, 107, 53, 0.9) 6px, transparent 6px),
+    radial-gradient(circle at 600px 100%, rgba(255, 107, 53, 0.9) 6px, transparent 6px),
+    /* Left knots */
+    radial-gradient(circle at 0 40px, rgba(255, 107, 53, 0.9) 6px, transparent 6px),
+    radial-gradient(circle at 0 100px, rgba(255, 107, 53, 0.9) 6px, transparent 6px),
+    radial-gradient(circle at 0 160px, rgba(255, 107, 53, 0.9) 6px, transparent 6px),
+    radial-gradient(circle at 0 220px, rgba(255, 107, 53, 0.9) 6px, transparent 6px),
+    /* Right knots */
+    radial-gradient(circle at 100% 40px, rgba(255, 107, 53, 0.9) 6px, transparent 6px),
+    radial-gradient(circle at 100% 100px, rgba(255, 107, 53, 0.9) 6px, transparent 6px),
+    radial-gradient(circle at 100% 160px, rgba(255, 107, 53, 0.9) 6px, transparent 6px),
+    radial-gradient(circle at 100% 220px, rgba(255, 107, 53, 0.9) 6px, transparent 6px);
+  background-repeat: no-repeat;
+  background-color: rgba(255, 255, 255, 0.05);
+  
+  box-shadow: 
+    0 0 30px rgba(255, 107, 53, 0.3),
+    inset 0 0 20px rgba(255, 107, 53, 0.1);
+}
+
+/* X stitches on TOP of uploader section */
+.uploader-section::before {
+  content: '';
+  position: absolute;
+  top: -1.5rem;
+  left: 0;
+  right: 0;
+  height: 30px;
+  background-image: 
+    repeating-linear-gradient(
+      45deg,
+      transparent,
+      transparent 10px,
+      rgba(255, 107, 53, 0.9) 10px,
+      rgba(255, 107, 53, 0.9) 14px,
+      transparent 14px,
+      transparent 24px
+    ),
+    repeating-linear-gradient(
+      -45deg,
+      transparent,
+      transparent 10px,
+      rgba(255, 107, 53, 0.9) 10px,
+      rgba(255, 107, 53, 0.9) 14px,
+      transparent 14px,
+      transparent 24px
+    );
+  background-size: 24px 24px;
+  background-position: 0 0, 12px 0;
+  filter: drop-shadow(0 0 8px rgba(255, 107, 53, 0.8));
+  animation: stitchPulse 2s ease-in-out infinite;
+  z-index: 1;
+}
+
+/* X stitches on BOTTOM of uploader section */
+.uploader-section::after {
+  content: '';
+  position: absolute;
+  bottom: -1.5rem;
+  left: 0;
+  right: 0;
+  height: 30px;
+  background-image: 
+    repeating-linear-gradient(
+      45deg,
+      transparent,
+      transparent 10px,
+      rgba(255, 107, 53, 0.9) 10px,
+      rgba(255, 107, 53, 0.9) 14px,
+      transparent 14px,
+      transparent 24px
+    ),
+    repeating-linear-gradient(
+      -45deg,
+      transparent,
+      transparent 10px,
+      rgba(255, 107, 53, 0.9) 10px,
+      rgba(255, 107, 53, 0.9) 14px,
+      transparent 14px,
+      transparent 24px
+    );
+  background-size: 24px 24px;
+  background-position: 0 0, 12px 0;
+  filter: drop-shadow(0 0 8px rgba(255, 107, 53, 0.8));
+  animation: stitchPulse 2s ease-in-out infinite 0.3s;
+  z-index: 1;
+}
+
+/* Large prominent Frankenstein bolts at corners */
+.uploader-section::before {
+  content: '⚙';
+  position: absolute;
+  top: -12px;
+  left: 30px;
+  font-size: 24px;
+  color: #ff6b35;
+  text-shadow: 
+    0 0 15px rgba(255, 107, 53, 1),
+    0 0 30px rgba(255, 107, 53, 0.8),
+    0 3px 5px rgba(0, 0, 0, 0.8);
+  animation: stitchGlow 2s ease-in-out infinite;
+  filter: drop-shadow(0 0 10px rgba(255, 107, 53, 0.8));
+}
+
+/* Add more bolts across the top */
+.uploader-section {
+  overflow: visible;
+}
+
+.uploader-section::after {
+  content: '⚙ ⚙ ⚙ ⚙ ⚙';
+  position: absolute;
+  top: -12px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 24px;
+  color: #ff6b35;
+  letter-spacing: 60px;
+  text-shadow: 
+    0 0 15px rgba(255, 107, 53, 1),
+    0 0 30px rgba(255, 107, 53, 0.8),
+    0 3px 5px rgba(0, 0, 0, 0.8);
+  animation: stitchGlow 2s ease-in-out infinite;
+  filter: drop-shadow(0 0 10px rgba(255, 107, 53, 0.8));
+  z-index: 10;
+}
+
+@keyframes stitchGlow {
+  0%, 100% {
+    opacity: 0.8;
+    filter: brightness(1) drop-shadow(0 0 5px currentColor);
+    transform: rotate(0deg);
+  }
+  50% {
+    opacity: 1;
+    filter: brightness(1.5) drop-shadow(0 0 15px currentColor);
+    transform: rotate(180deg);
+  }
+}
+
+.uploader-section:hover {
+  border-color: rgba(255, 107, 53, 0.5);
+  box-shadow: 0 8px 32px rgba(255, 107, 53, 0.2);
+  transform: translateY(-2px);
+}
+
+/* Stitching effect between sections */
+.uploader-section::after {
+  content: '';
+  position: absolute;
+  bottom: -1.5rem;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 2px;
+  height: 1.5rem;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 4px,
+    rgba(255, 107, 53, 0.5) 4px,
+    rgba(255, 107, 53, 0.5) 8px
+  );
+  animation: stitchPulse 2s ease-in-out infinite;
+}
+
+@keyframes stitchPulse {
+  0%, 100% {
+    opacity: 0.7;
+    filter: drop-shadow(0 0 8px rgba(255, 107, 53, 0.8)) drop-shadow(0 2px 4px rgba(0, 0, 0, 0.5)) brightness(1);
+  }
+  50% {
+    opacity: 1;
+    filter: drop-shadow(0 0 15px rgba(255, 107, 53, 1)) drop-shadow(0 2px 4px rgba(0, 0, 0, 0.5)) brightness(1.3);
+  }
+}
+
+.placeholder-uploader,
+.placeholder-personas,
+.placeholder-synthesis {
+  text-align: center;
+  padding: 3rem 2rem;
+  color: #a0a0a0;
+}
+
+.placeholder-uploader p:first-child,
+.placeholder-personas p:first-child,
+.placeholder-synthesis p:first-child {
+  font-size: 1.2rem;
+  margin-bottom: 0.5rem;
+}
+
+.placeholder-note {
+  font-size: 0.9rem;
+  font-style: italic;
+  color: #707070;
+}
+
+/* Progress Section with X stitches on ALL FOUR SIDES */
+.progress-section {
+  animation: fadeInGlow 0.5s ease-in;
+  border: 4px solid rgba(255, 107, 53, 0.6);
+  border-radius: 12px;
+  padding: 2rem;
+  margin: 3rem 0;
+  position: relative;
+  
+  /* X stitch pattern on all sides */
+  border-image-source: repeating-linear-gradient(
+    45deg,
+    transparent,
+    transparent 8px,
+    rgba(255, 107, 53, 0.9) 8px,
+    rgba(255, 107, 53, 0.9) 12px,
+    transparent 12px,
+    transparent 20px
+  );
+  border-image-slice: 4;
+  border-image-repeat: repeat;
+  
+  box-shadow: 
+    0 0 30px rgba(255, 107, 53, 0.3),
+    inset 0 0 20px rgba(255, 107, 53, 0.1);
+}
+
+@keyframes fadeInGlow {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Personas Section with X stitches on ALL FOUR SIDES */
+.personas-section {
+  background: rgba(255, 255, 255, 0.05);
+  border: 4px solid rgba(255, 107, 53, 0.6);
+  border-radius: 12px;
+  padding: 2rem;
+  backdrop-filter: blur(10px);
+  animation: fadeInGlow 0.5s ease-in;
+  position: relative;
+  transition: all 0.3s ease;
+  margin: 3rem 0;
+  
+  /* X stitch pattern on all sides */
+  border-image-source: repeating-linear-gradient(
+    45deg,
+    transparent,
+    transparent 8px,
+    rgba(255, 107, 53, 0.9) 8px,
+    rgba(255, 107, 53, 0.9) 12px,
+    transparent 12px,
+    transparent 20px
+  );
+  border-image-slice: 4;
+  border-image-repeat: repeat;
+  
+  box-shadow: 
+    0 0 30px rgba(255, 107, 53, 0.3),
+    inset 0 0 20px rgba(255, 107, 53, 0.1);
+}
+
+/* Prominent bolts for personas section */
+.personas-section::before {
+  content: '⚙ ⚙ ⚙ ⚙ ⚙';
+  position: absolute;
+  top: -12px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 24px;
+  color: #ff6b35;
+  letter-spacing: 60px;
+  text-shadow: 
+    0 0 15px rgba(255, 107, 53, 1),
+    0 0 30px rgba(255, 107, 53, 0.8),
+    0 3px 5px rgba(0, 0, 0, 0.8);
+  animation: stitchGlow 2s ease-in-out infinite 0.5s;
+  filter: drop-shadow(0 0 10px rgba(255, 107, 53, 0.8));
+  z-index: 10;
+}
+
+.personas-section:hover {
+  border-color: rgba(255, 107, 53, 0.5);
+  box-shadow: 0 8px 32px rgba(255, 107, 53, 0.2);
+  transform: translateY(-2px);
+}
+
+.personas-section::after {
+  content: '';
+  position: absolute;
+  bottom: -1.5rem;
+  left: 0;
+  right: 0;
+  height: 30px;
+  background-image: 
+    repeating-linear-gradient(
+      45deg,
+      transparent,
+      transparent 10px,
+      rgba(255, 107, 53, 0.9) 10px,
+      rgba(255, 107, 53, 0.9) 14px,
+      transparent 14px,
+      transparent 24px
+    ),
+    repeating-linear-gradient(
+      -45deg,
+      transparent,
+      transparent 10px,
+      rgba(255, 107, 53, 0.9) 10px,
+      rgba(255, 107, 53, 0.9) 14px,
+      transparent 14px,
+      transparent 24px
+    );
+  background-size: 24px 24px;
+  background-position: 0 0, 12px 0;
+  filter: drop-shadow(0 0 8px rgba(255, 107, 53, 0.8)) drop-shadow(0 2px 4px rgba(0, 0, 0, 0.5));
+  animation: stitchPulse 2s ease-in-out infinite 0.5s;
+  z-index: 10;
+}
+
+/* Synthesis Section with GOLD X stitches on ALL FOUR SIDES */
+.synthesis-section {
+  background: rgba(255, 255, 255, 0.05);
+  border: 4px solid rgba(255, 215, 0, 0.6);
+  border-radius: 12px;
+  padding: 2rem;
+  backdrop-filter: blur(10px);
+  animation: fadeInGlow 0.5s ease-in;
+  position: relative;
+  transition: all 0.3s ease;
+  margin: 3rem 0;
+  
+  /* GOLD X stitch pattern on all sides */
+  border-image-source: repeating-linear-gradient(
+    45deg,
+    transparent,
+    transparent 8px,
+    rgba(255, 215, 0, 0.9) 8px,
+    rgba(255, 215, 0, 0.9) 12px,
+    transparent 12px,
+    transparent 20px
+  );
+  border-image-slice: 4;
+  border-image-repeat: repeat;
+  
+  box-shadow: 
+    0 0 30px rgba(255, 215, 0, 0.3),
+    inset 0 0 20px rgba(255, 215, 0, 0.1);
+}
+
+/* Gold bolts for synthesis section */
+.synthesis-section::before {
+  content: '⚙ ⚙ ⚙ ⚙ ⚙';
+  position: absolute;
+  top: -12px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 24px;
+  color: #ffd700;
+  letter-spacing: 60px;
+  text-shadow: 
+    0 0 15px rgba(255, 215, 0, 1),
+    0 0 30px rgba(255, 215, 0, 0.8),
+    0 3px 5px rgba(0, 0, 0, 0.8);
+  animation: stitchGlow 2s ease-in-out infinite 1s;
+  filter: drop-shadow(0 0 10px rgba(255, 215, 0, 0.8));
+  z-index: 10;
+}
+
+.synthesis-section:hover {
+  border-color: rgba(255, 215, 0, 0.6);
+  box-shadow: 0 0 40px rgba(255, 215, 0, 0.3);
+  transform: translateY(-2px);
+}
+
+/* Web Component Styles */
+vue-header,
+svelte-uploader,
+angular-personas,
+solid-results {
+  display: block;
+  width: 100%;
+  position: relative;
+}
+
+vue-header {
+  margin-bottom: 2rem;
+}
+
+/* Full-width Frankenstein Stitches - X pattern across entire width */
+vue-header::after {
+  content: '';
+  position: absolute;
+  bottom: -1.5rem;
+  left: 0;
+  right: 0;
+  height: 30px;
+  background-image: 
+    repeating-linear-gradient(
+      45deg,
+      transparent,
+      transparent 10px,
+      rgba(255, 107, 53, 0.9) 10px,
+      rgba(255, 107, 53, 0.9) 14px,
+      transparent 14px,
+      transparent 24px
+    ),
+    repeating-linear-gradient(
+      -45deg,
+      transparent,
+      transparent 10px,
+      rgba(255, 107, 53, 0.9) 10px,
+      rgba(255, 107, 53, 0.9) 14px,
+      transparent 14px,
+      transparent 24px
+    );
+  background-size: 24px 24px;
+  background-position: 0 0, 12px 0;
+  filter: drop-shadow(0 0 8px rgba(255, 107, 53, 0.8)) drop-shadow(0 2px 4px rgba(0, 0, 0, 0.5));
+  animation: stitchPulse 2s ease-in-out infinite;
+  z-index: 10;
+}
+
+svelte-uploader {
+  min-height: 200px;
+  border: 4px solid rgba(255, 107, 53, 0.6);
+  border-radius: 12px;
+  padding: 1rem;
+  box-shadow: 
+    0 0 30px rgba(255, 107, 53, 0.4),
+    inset 0 0 20px rgba(255, 107, 53, 0.1);
+  background: 
+    linear-gradient(90deg, transparent 0%, transparent calc(100% - 20px), rgba(255, 107, 53, 0.3) calc(100% - 20px), rgba(255, 107, 53, 0.3) calc(100% - 18px), transparent calc(100% - 18px)),
+    linear-gradient(90deg, transparent 0%, transparent 18px, rgba(255, 107, 53, 0.3) 18px, rgba(255, 107, 53, 0.3) 20px, transparent 20px);
+  background-size: 100% 40px;
+  background-repeat: repeat-y;
+  background-position: 0 0, 0 20px;
+}
+
+svelte-uploader::before {
+  content: '';
+  position: absolute;
+  top: -1.5rem;
+  left: 0;
+  right: 0;
+  height: 30px;
+  background-image: 
+    repeating-linear-gradient(
+      45deg,
+      transparent,
+      transparent 10px,
+      rgba(255, 107, 53, 0.9) 10px,
+      rgba(255, 107, 53, 0.9) 14px,
+      transparent 14px,
+      transparent 24px
+    ),
+    repeating-linear-gradient(
+      -45deg,
+      transparent,
+      transparent 10px,
+      rgba(255, 107, 53, 0.9) 10px,
+      rgba(255, 107, 53, 0.9) 14px,
+      transparent 14px,
+      transparent 24px
+    );
+  background-size: 24px 24px;
+  background-position: 0 0, 12px 0;
+  filter: drop-shadow(0 0 8px rgba(255, 107, 53, 0.8)) drop-shadow(0 2px 4px rgba(0, 0, 0, 0.5));
+  animation: stitchPulse 2s ease-in-out infinite 0.3s;
+  z-index: 10;
+}
+
+angular-personas {
+  min-height: 300px;
+  border: 4px solid rgba(255, 107, 53, 0.6);
+  border-radius: 12px;
+  padding: 1rem;
+  box-shadow: 
+    0 0 30px rgba(255, 107, 53, 0.4),
+    inset 0 0 20px rgba(255, 107, 53, 0.1);
+  background: 
+    linear-gradient(90deg, transparent 0%, transparent calc(100% - 20px), rgba(255, 107, 53, 0.3) calc(100% - 20px), rgba(255, 107, 53, 0.3) calc(100% - 18px), transparent calc(100% - 18px)),
+    linear-gradient(90deg, transparent 0%, transparent 18px, rgba(255, 107, 53, 0.3) 18px, rgba(255, 107, 53, 0.3) 20px, transparent 20px);
+  background-size: 100% 40px;
+  background-repeat: repeat-y;
+  background-position: 0 0, 0 20px;
+}
+
+solid-results {
+  min-height: 250px;
+  border: 4px solid rgba(255, 107, 53, 0.6);
+  border-radius: 12px;
+  padding: 1rem;
+  box-shadow: 
+    0 0 30px rgba(255, 107, 53, 0.4),
+    inset 0 0 20px rgba(255, 107, 53, 0.1);
+  background: 
+    linear-gradient(90deg, transparent 0%, transparent calc(100% - 20px), rgba(255, 107, 53, 0.3) calc(100% - 20px), rgba(255, 107, 53, 0.3) calc(100% - 18px), transparent calc(100% - 18px)),
+    linear-gradient(90deg, transparent 0%, transparent 18px, rgba(255, 107, 53, 0.3) 18px, rgba(255, 107, 53, 0.3) 20px, transparent 20px);
+  background-size: 100% 40px;
+  background-repeat: repeat-y;
+  background-position: 0 0, 0 20px;
+}
+
+/* Component Loading Animation - Sequential */
+vue-header {
+  animation: componentAppear 0.6s ease-out 0.1s backwards;
+}
+
+svelte-uploader {
+  animation: componentAppear 0.6s ease-out 0.2s backwards;
+}
+
+angular-personas {
+  animation: componentAppear 0.6s ease-out 0.3s backwards, componentGlow 2s ease-in-out 0.9s;
+}
+
+solid-results {
+  animation: componentAppear 0.6s ease-out 0.4s backwards, componentGlow 2s ease-in-out 1s;
+}
+
+@keyframes componentAppear {
+  from {
+    opacity: 0;
+    transform: translateY(30px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes componentGlow {
+  0%, 100% {
+    filter: drop-shadow(0 0 0 transparent);
+  }
+  50% {
+    filter: drop-shadow(0 0 20px rgba(255, 107, 53, 0.4));
+  }
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .uploader-section,
+  .personas-section,
+  .synthesis-section {
+    padding: 1.5rem 1rem;
+  }
+  
+  /* Hide stitching effects on mobile */
+  .uploader-section::after,
+  .uploader-section::before,
+  .personas-section::after,
+  .personas-section::before,
+  .synthesis-section::before,
+  vue-header::after,
+  svelte-uploader::before {
+    display: none;
+  }
+  
+  /* Remove decorative borders on mobile */
+  svelte-uploader,
+  angular-personas,
+  solid-results {
+    border: none;
+    box-shadow: none;
+    padding: 0;
+  }
+}
+
+/* Accessibility - Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  vue-header,
+  svelte-uploader,
+  angular-personas,
+  solid-results,
+  .uploader-section,
+  .personas-section,
+  .synthesis-section,
+  .progress-section {
+    animation: none !important;
+  }
+  
+  .uploader-section::after,
+  .personas-section::after {
+    animation: none !important;
+  }
+  
+  .uploader-section:hover,
+  .personas-section:hover,
+  .synthesis-section:hover {
+    transform: none !important;
+  }
+}

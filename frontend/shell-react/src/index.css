@@ -1,0 +1,699 @@
+/* Import Framework Badge Styles */
+@import './components/FrameworkBadge.css';
+
+/* Global Styles - Frankenstein's Séance Laboratory Theme */
+:root {
+  /* Spooky Laboratory Color Palette */
+  --color-primary: #ff6b35;           /* Electric Orange - Main accent */
+  --color-secondary: #f7931e;         /* Amber - Secondary accent */
+  --color-accent: #ffd700;            /* Gold - Highlights */
+  --color-danger: #dc3545;            /* Red - Errors */
+  --color-success: #4caf50;           /* Green - Success states */
+  --color-warning: #ffc107;           /* Yellow - Warnings */
+  
+  /* Dark Laboratory Backgrounds */
+  --color-bg-dark: #1a1a2e;           /* Deep midnight blue */
+  --color-bg-medium: #16213e;         /* Dark slate blue */
+  --color-bg-light: #0f3460;          /* Prussian blue */
+  --color-bg-overlay: rgba(26, 26, 46, 0.95);
+  
+  /* Text Colors */
+  --color-text-primary: #e0e0e0;      /* Light gray - Main text */
+  --color-text-secondary: #a0a0a0;    /* Medium gray - Secondary text */
+  --color-text-muted: #707070;        /* Dark gray - Muted text */
+  --color-text-bright: #ffffff;       /* White - Emphasis */
+  
+  /* Framework Colors */
+  --color-react: #61dafb;
+  --color-vue: #42b883;
+  --color-svelte: #ff3e00;
+  --color-angular: #dd0031;
+  --color-solid: #76a9fa;
+  
+  /* Spooky Effects */
+  --color-glow-primary: rgba(255, 107, 53, 0.5);
+  --color-glow-accent: rgba(255, 215, 0, 0.4);
+  --color-fog: rgba(200, 200, 220, 0.3);
+  --color-candle-flame: #ff8c42;
+  
+  /* Spacing System */
+  --spacing-xs: 0.25rem;    /* 4px */
+  --spacing-sm: 0.5rem;     /* 8px */
+  --spacing-md: 1rem;       /* 16px */
+  --spacing-lg: 1.5rem;     /* 24px */
+  --spacing-xl: 2rem;       /* 32px */
+  --spacing-2xl: 3rem;      /* 48px */
+  --spacing-3xl: 4rem;      /* 64px */
+  
+  /* Border Radius */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --radius-full: 9999px;
+  
+  /* Transitions */
+  --transition-fast: 0.2s ease;
+  --transition-normal: 0.3s ease;
+  --transition-slow: 0.5s ease;
+  --transition-very-slow: 1s ease;
+  
+  /* Shadows */
+  --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.2);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.3);
+  --shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.4);
+  --shadow-glow: 0 0 30px var(--color-glow-primary);
+  --shadow-glow-accent: 0 0 30px var(--color-glow-accent);
+  
+  /* Z-index layers */
+  --z-background: 0;
+  --z-content: 1;
+  --z-effects: 2;
+  --z-header: 10;
+  --z-modal: 100;
+  --z-tooltip: 1000;
+  
+  /* Typography */
+  --font-family-base: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
+  --font-family-mono: source-code-pro, Menlo, Monaco, Consolas, 'Courier New', monospace;
+  
+  --font-size-xs: 0.75rem;    /* 12px */
+  --font-size-sm: 0.875rem;   /* 14px */
+  --font-size-base: 1rem;     /* 16px */
+  --font-size-lg: 1.125rem;   /* 18px */
+  --font-size-xl: 1.25rem;    /* 20px */
+  --font-size-2xl: 1.5rem;    /* 24px */
+  --font-size-3xl: 1.875rem;  /* 30px */
+  --font-size-4xl: 2.25rem;   /* 36px */
+  
+  /* Responsive Breakpoints (for reference in media queries) */
+  --breakpoint-sm: 640px;
+  --breakpoint-md: 768px;
+  --breakpoint-lg: 1024px;
+  --breakpoint-xl: 1280px;
+}
+
+/* Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Base Styles */
+body {
+  margin: 0;
+  font-family: var(--font-family-base);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background: var(--color-bg-dark);
+  color: var(--color-text-primary);
+  line-height: 1.6;
+  font-size: var(--font-size-base);
+  overflow-x: hidden;
+}
+
+code {
+  font-family: var(--font-family-mono);
+  background: rgba(255, 255, 255, 0.1);
+  padding: 0.125rem 0.25rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.9em;
+}
+
+pre {
+  background: rgba(0, 0, 0, 0.3);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: var(--radius-md);
+  padding: var(--spacing-md);
+  overflow-x: auto;
+  font-size: var(--font-size-sm);
+}
+
+pre code {
+  background: none;
+  padding: 0;
+}
+
+/* Scrollbar Styling */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 107, 53, 0.5);
+  border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 107, 53, 0.7);
+}
+
+/* Utility Classes */
+
+/* Text Alignment */
+.text-left { text-align: left; }
+.text-center { text-align: center; }
+.text-right { text-align: right; }
+
+/* Text Colors */
+.text-primary { color: var(--color-primary); }
+.text-secondary { color: var(--color-text-secondary); }
+.text-muted { color: var(--color-text-muted); }
+.text-bright { color: var(--color-text-bright); }
+.text-success { color: var(--color-success); }
+.text-danger { color: var(--color-danger); }
+.text-warning { color: var(--color-warning); }
+
+/* Font Sizes */
+.text-xs { font-size: var(--font-size-xs); }
+.text-sm { font-size: var(--font-size-sm); }
+.text-base { font-size: var(--font-size-base); }
+.text-lg { font-size: var(--font-size-lg); }
+.text-xl { font-size: var(--font-size-xl); }
+.text-2xl { font-size: var(--font-size-2xl); }
+.text-3xl { font-size: var(--font-size-3xl); }
+
+/* Font Weights */
+.font-light { font-weight: 300; }
+.font-normal { font-weight: 400; }
+.font-medium { font-weight: 500; }
+.font-semibold { font-weight: 600; }
+.font-bold { font-weight: 700; }
+
+/* Spacing - Margin Top */
+.mt-0 { margin-top: 0; }
+.mt-1 { margin-top: var(--spacing-sm); }
+.mt-2 { margin-top: var(--spacing-md); }
+.mt-3 { margin-top: var(--spacing-lg); }
+.mt-4 { margin-top: var(--spacing-xl); }
+.mt-5 { margin-top: var(--spacing-2xl); }
+
+/* Spacing - Margin Bottom */
+.mb-0 { margin-bottom: 0; }
+.mb-1 { margin-bottom: var(--spacing-sm); }
+.mb-2 { margin-bottom: var(--spacing-md); }
+.mb-3 { margin-bottom: var(--spacing-lg); }
+.mb-4 { margin-bottom: var(--spacing-xl); }
+.mb-5 { margin-bottom: var(--spacing-2xl); }
+
+/* Spacing - Padding */
+.p-0 { padding: 0; }
+.p-1 { padding: var(--spacing-sm); }
+.p-2 { padding: var(--spacing-md); }
+.p-3 { padding: var(--spacing-lg); }
+.p-4 { padding: var(--spacing-xl); }
+
+/* Display */
+.hidden { display: none; }
+.block { display: block; }
+.inline-block { display: inline-block; }
+.flex { display: flex; }
+.inline-flex { display: inline-flex; }
+.grid { display: grid; }
+
+/* Flex Utilities */
+.flex-row { flex-direction: row; }
+.flex-col { flex-direction: column; }
+.items-center { align-items: center; }
+.items-start { align-items: flex-start; }
+.items-end { align-items: flex-end; }
+.justify-center { justify-content: center; }
+.justify-between { justify-content: space-between; }
+.justify-around { justify-content: space-around; }
+.gap-1 { gap: var(--spacing-sm); }
+.gap-2 { gap: var(--spacing-md); }
+.gap-3 { gap: var(--spacing-lg); }
+.gap-4 { gap: var(--spacing-xl); }
+
+/* Width */
+.w-full { width: 100%; }
+.w-auto { width: auto; }
+
+/* Opacity */
+.opacity-0 { opacity: 0; }
+.opacity-50 { opacity: 0.5; }
+.opacity-75 { opacity: 0.75; }
+.opacity-100 { opacity: 1; }
+
+/* Cursor */
+.cursor-pointer { cursor: pointer; }
+.cursor-not-allowed { cursor: not-allowed; }
+
+/* Transitions */
+.transition { transition: all var(--transition-normal); }
+.transition-fast { transition: all var(--transition-fast); }
+.transition-slow { transition: all var(--transition-slow); }
+
+/* Accessibility */
+
+/* Reduced Motion - Respects user preference for reduced animations */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  
+  /* Disable spooky effects for reduced motion */
+  .candle::before,
+  .candle::after,
+  .particle,
+  .spirit,
+  .fog-layer,
+  .fog-layer::before {
+    animation: none !important;
+    opacity: 0.5 !important;
+  }
+  
+  /* Keep essential UI animations minimal */
+  .loading-spinner {
+    animation: none !important;
+    border-top-color: var(--color-primary);
+  }
+}
+
+/* Focus Styles - Enhanced for keyboard navigation */
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible,
+[tabindex]:focus-visible {
+  outline: 3px solid var(--color-primary);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 6px rgba(255, 107, 53, 0.2);
+  transition: outline-offset var(--transition-fast);
+}
+
+/* Remove default focus outline for mouse users */
+button:focus:not(:focus-visible),
+a:focus:not(:focus-visible),
+input:focus:not(:focus-visible),
+textarea:focus:not(:focus-visible) {
+  outline: none;
+}
+
+/* Skip to main content link for screen readers */
+.skip-to-main {
+  position: absolute;
+  top: -100px;
+  left: 0;
+  background: var(--color-primary);
+  color: white;
+  padding: var(--spacing-md) var(--spacing-lg);
+  text-decoration: none;
+  border-radius: 0 0 var(--radius-md) 0;
+  z-index: 9999;
+  font-weight: 600;
+}
+
+.skip-to-main:focus {
+  top: 0;
+}
+
+/* Screen reader only content */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+/* High Contrast Mode Support */
+@media (prefers-contrast: high) {
+  :root {
+    --color-text-primary: #ffffff;
+    --color-text-secondary: #e0e0e0;
+    --color-bg-dark: #000000;
+  }
+  
+  button,
+  a,
+  input,
+  textarea {
+    border: 2px solid currentColor;
+  }
+}
+
+/* Color Contrast - Ensure WCAG AA compliance */
+.text-muted {
+  /* Ensure at least 4.5:1 contrast ratio */
+  color: #909090;
+}
+
+/* Keyboard Navigation Indicators */
+*:focus-visible {
+  position: relative;
+}
+
+/* Disabled State */
+button:disabled,
+input:disabled,
+textarea:disabled,
+select:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+/* Touch Target Size - Minimum 44x44px for mobile */
+@media (max-width: 768px) {
+  button,
+  a,
+  input[type="button"],
+  input[type="submit"] {
+    min-height: 44px;
+    min-width: 44px;
+  }
+}
+
+
+/* Responsive Design - Mobile First Approach */
+
+/* Small devices (landscape phones, 640px and up) */
+@media (min-width: 640px) {
+  :root {
+    --font-size-base: 1rem;
+  }
+}
+
+/* Medium devices (tablets, 768px and up) */
+@media (min-width: 768px) {
+  :root {
+    --font-size-base: 1rem;
+  }
+  
+  .container {
+    max-width: 720px;
+  }
+}
+
+/* Large devices (desktops, 1024px and up) */
+@media (min-width: 1024px) {
+  :root {
+    --font-size-base: 1rem;
+  }
+  
+  .container {
+    max-width: 960px;
+  }
+}
+
+/* Extra large devices (large desktops, 1280px and up) */
+@media (min-width: 1280px) {
+  .container {
+    max-width: 1200px;
+  }
+}
+
+/* Mobile Specific Styles */
+@media (max-width: 767px) {
+  /* Reduce spacing on mobile */
+  :root {
+    --spacing-xl: 1.5rem;
+    --spacing-2xl: 2rem;
+    --spacing-3xl: 2.5rem;
+  }
+  
+  /* Smaller text on mobile */
+  .title-main {
+    font-size: 2rem !important;
+  }
+  
+  .title-sub {
+    font-size: 0.9rem !important;
+  }
+  
+  /* Stack layouts vertically */
+  .laboratory-grid {
+    grid-template-columns: 1fr !important;
+  }
+  
+  /* Hide decorative elements on mobile */
+  .candles,
+  .stitching-effects,
+  .particles {
+    display: none !important;
+  }
+  
+  /* Simplify fog on mobile */
+  .fog-layer {
+    height: 150px;
+    opacity: 0.5;
+  }
+  
+  /* Reduce padding on mobile */
+  .laboratory-header {
+    padding: 2rem 1rem 1rem;
+  }
+  
+  .laboratory-main {
+    padding: 1rem;
+  }
+  
+  /* Make sections more compact */
+  .uploader-section,
+  .personas-section,
+  .synthesis-section,
+  .progress-section {
+    padding: 1.5rem 1rem;
+    margin: 2rem 0;
+  }
+  
+  /* Simplify stitches on mobile */
+  .uploader-section,
+  .personas-section,
+  .synthesis-section,
+  .progress-section {
+    border-width: 2px;
+    box-shadow:
+      -6px -6px 0 3px rgba(255, 107, 53, 0.9),
+      calc(100% + 6px) -6px 0 3px rgba(255, 107, 53, 0.9),
+      -6px calc(100% + 6px) 0 3px rgba(255, 107, 53, 0.9),
+      calc(100% + 6px) calc(100% + 6px) 0 3px rgba(255, 107, 53, 0.9),
+      0 0 20px rgba(255, 107, 53, 0.2);
+  }
+  
+  /* Stack framework list vertically */
+  .framework-list {
+    grid-template-columns: 1fr !important;
+  }
+  
+  /* Smaller badges on mobile */
+  .microfrontend-badge {
+    font-size: 9px;
+    padding: 4px 8px;
+    top: 8px;
+    right: 8px;
+  }
+  
+  .framework-icon {
+    font-size: 0.9rem;
+  }
+}
+
+/* Tablet Specific Styles */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .laboratory-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .candles {
+    padding: 0 10%;
+  }
+}
+
+/* Print Styles */
+@media print {
+  /* Hide decorative elements when printing */
+  .laboratory-background,
+  .candles,
+  .fog-layer,
+  .particles,
+  .stitching-effects,
+  .microfrontend-badge {
+    display: none !important;
+  }
+  
+  /* Simplify colors for print */
+  body {
+    background: white;
+    color: black;
+  }
+  
+  /* Remove shadows and effects */
+  * {
+    box-shadow: none !important;
+    text-shadow: none !important;
+  }
+}
+
+/* Dark Mode Support (if user prefers dark mode) */
+@media (prefers-color-scheme: dark) {
+  /* Already dark by default, but can enhance */
+  :root {
+    --color-bg-dark: #0a0a0f;
+    --color-bg-medium: #12182e;
+  }
+}
+
+/* Light Mode Override (if needed for testing) */
+@media (prefers-color-scheme: light) {
+  /* Keep dark theme regardless - it's a spooky laboratory! */
+  /* But ensure text contrast is maintained */
+}
+
+/* Landscape Orientation on Mobile */
+@media (max-width: 767px) and (orientation: landscape) {
+  .laboratory-header {
+    padding: 1rem;
+  }
+  
+  .title-main {
+    font-size: 1.5rem !important;
+  }
+  
+  .candles {
+    display: none;
+  }
+}
+
+/* Animation Classes for JavaScript Control */
+.fade-in {
+  animation: fadeIn 0.5s ease-in;
+}
+
+.fade-out {
+  animation: fadeOut 0.5s ease-out;
+}
+
+.slide-in-up {
+  animation: slideInUp 0.5s ease-out;
+}
+
+.slide-in-down {
+  animation: slideInDown 0.5s ease-out;
+}
+
+.scale-in {
+  animation: scaleIn 0.3s ease-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes fadeOut {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+@keyframes slideInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideInDown {
+  from {
+    opacity: 0;
+    transform: translateY(-30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Spooky Hover Effects */
+.spooky-hover {
+  transition: all var(--transition-normal);
+}
+
+.spooky-hover:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-glow);
+}
+
+/* Glowing Text Effect */
+.glow-text {
+  text-shadow: 
+    0 0 10px var(--color-glow-primary),
+    0 0 20px var(--color-glow-primary),
+    0 0 30px var(--color-glow-primary);
+}
+
+/* Flickering Effect (for candles, lights) */
+@keyframes flicker {
+  0%, 100% { opacity: 1; }
+  10% { opacity: 0.9; }
+  20% { opacity: 1; }
+  30% { opacity: 0.95; }
+  40% { opacity: 1; }
+  50% { opacity: 0.92; }
+  60% { opacity: 1; }
+  70% { opacity: 0.97; }
+  80% { opacity: 1; }
+  90% { opacity: 0.94; }
+}
+
+.flicker {
+  animation: flicker 3s ease-in-out infinite;
+}
+
+/* Lightning Flash Effect */
+@keyframes lightning {
+  0%, 100% { opacity: 0; }
+  10%, 30%, 50% { opacity: 1; }
+  20%, 40%, 60% { opacity: 0; }
+}
+
+.lightning-flash {
+  animation: lightning 0.5s ease-in-out;
+}
+
+/* Pulsing Glow Effect */
+@keyframes pulseGlow {
+  0%, 100% {
+    box-shadow: 0 0 10px var(--color-glow-primary);
+  }
+  50% {
+    box-shadow: 0 0 30px var(--color-glow-primary);
+  }
+}
+
+.pulse-glow {
+  animation: pulseGlow 2s ease-in-out infinite;
+}

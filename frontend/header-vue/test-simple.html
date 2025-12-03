@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Simple Vue Header Test</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background: #0a0a0a;
+      color: #fff;
+      font-family: sans-serif;
+    }
+    
+    .debug {
+      padding: 2rem;
+      background: #1a1a2e;
+      margin: 2rem;
+      border: 2px solid #42b883;
+      border-radius: 8px;
+    }
+  </style>
+</head>
+<body>
+  <h1 style="padding: 1rem; color: #42b883;">Simple Test</h1>
+  
+  <!-- The Web Component -->
+  <vue-header theme="spooky"></vue-header>
+  
+  <div class="debug">
+    <h2>Debug Info</h2>
+    <p id="status">Loading...</p>
+    <button onclick="checkComponent()">Check Component</button>
+  </div>
+  
+  <script type="module">
+    // Import and log
+    console.log('Loading vue-header module...');
+    
+    import('./dist/vue-header.js').then(() => {
+      console.log('Module loaded successfully');
+      document.getElementById('status').textContent = 'Module loaded!';
+      checkComponent();
+    }).catch(err => {
+      console.error('Failed to load module:', err);
+      document.getElementById('status').textContent = 'Error: ' + err.message;
+    });
+    
+    window.checkComponent = function() {
+      const header = document.querySelector('vue-header');
+      console.log('Header element:', header);
+      console.log('Custom element registered:', customElements.get('vue-header'));
+      
+      if (header) {
+        console.log('Shadow root:', header.shadowRoot);
+        if (header.shadowRoot) {
+          console.log('Shadow root children:', header.shadowRoot.children);
+          console.log('Shadow root HTML:', header.shadowRoot.innerHTML.substring(0, 200));
+        }
+        document.getElementById('status').innerHTML = `
+          <strong>Component found!</strong><br>
+          Has shadow root: ${!!header.shadowRoot}<br>
+          Shadow children: ${header.shadowRoot?.children.length || 0}
+        `;
+      } else {
+        document.getElementById('status').textContent = 'Component not found in DOM';
+      }
+    };
+  </script>
+</body>
+</html>

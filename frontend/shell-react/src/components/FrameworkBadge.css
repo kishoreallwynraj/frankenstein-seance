@@ -1,0 +1,135 @@
+/* Global Framework Badge Styles */
+
+/* Tooltip styles for framework badges */
+.microfrontend-badge {
+  position: relative;
+}
+
+.microfrontend-badge::before {
+  content: attr(title);
+  position: absolute;
+  bottom: calc(100% + 10px);
+  left: 50%;
+  transform: translateX(-50%) scale(0.9);
+  background: rgba(0, 0, 0, 0.9);
+  color: white;
+  padding: 8px 12px;
+  border-radius: 6px;
+  font-size: 12px;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: all 0.3s ease;
+  z-index: 1000;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+.microfrontend-badge::after {
+  content: '';
+  position: absolute;
+  bottom: calc(100% + 4px);
+  left: 50%;
+  transform: translateX(-50%);
+  border: 6px solid transparent;
+  border-top-color: rgba(0, 0, 0, 0.9);
+  opacity: 0;
+  pointer-events: none;
+  transition: all 0.3s ease;
+  z-index: 1000;
+}
+
+.microfrontend-badge:hover::before,
+.microfrontend-badge:hover::after {
+  opacity: 1;
+  transform: translateX(-50%) scale(1);
+}
+
+/* Framework-specific badge colors */
+.microfrontend-badge.react {
+  background: rgba(97, 218, 251, 0.15);
+  border: 1px solid rgba(97, 218, 251, 0.4);
+  color: #61dafb;
+}
+
+.microfrontend-badge.react:hover {
+  background: rgba(97, 218, 251, 0.25);
+  border-color: rgba(97, 218, 251, 0.6);
+}
+
+.microfrontend-badge.vue {
+  background: rgba(66, 184, 131, 0.15);
+  border: 1px solid rgba(66, 184, 131, 0.4);
+  color: #42b883;
+}
+
+.microfrontend-badge.vue:hover {
+  background: rgba(66, 184, 131, 0.25);
+  border-color: rgba(66, 184, 131, 0.6);
+}
+
+.microfrontend-badge.svelte {
+  background: rgba(255, 62, 0, 0.15);
+  border: 1px solid rgba(255, 62, 0, 0.4);
+  color: #ff3e00;
+}
+
+.microfrontend-badge.svelte:hover {
+  background: rgba(255, 62, 0, 0.25);
+  border-color: rgba(255, 62, 0, 0.6);
+}
+
+.microfrontend-badge.angular {
+  background: rgba(221, 0, 49, 0.15);
+  border: 1px solid rgba(221, 0, 49, 0.4);
+  color: #dd0031;
+}
+
+.microfrontend-badge.angular:hover {
+  background: rgba(221, 0, 49, 0.25);
+  border-color: rgba(221, 0, 49, 0.6);
+}
+
+.microfrontend-badge.solid {
+  background: rgba(118, 169, 250, 0.15);
+  border: 1px solid rgba(118, 169, 250, 0.4);
+  color: #76a9fa;
+}
+
+.microfrontend-badge.solid:hover {
+  background: rgba(118, 169, 250, 0.25);
+  border-color: rgba(118, 169, 250, 0.6);
+}
+
+/* Pulse animation for badges when component loads */
+@keyframes badgePulse {
+  0%, 100% {
+    box-shadow: 0 0 0 0 currentColor;
+  }
+  50% {
+    box-shadow: 0 0 20px 5px currentColor;
+  }
+}
+
+.microfrontend-badge {
+  animation: badgePulse 2s ease-in-out 1;
+}
+
+/* Mobile adjustments */
+@media (max-width: 768px) {
+  .microfrontend-badge::before {
+    font-size: 10px;
+    padding: 6px 10px;
+  }
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  .microfrontend-badge {
+    animation: none !important;
+  }
+  
+  .microfrontend-badge::before,
+  .microfrontend-badge::after {
+    transition: none !important;
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "enabled": true,
+  "name": "Test Lambda Functions",
+  "description": "Automatically runs tests for all lambda functions (history-handler, orchestrator, upload-handler) when their source files or test files are modified",
+  "version": "1",
+  "when": {
+    "type": "userTriggered",
+    "patterns": [
+      "backend/history-handler/src/**/*.ts",
+      "backend/orchestrator/src/**/*.ts",
+      "backend/upload-handler/src/**/*.ts",
+      "backend/history-handler/src/**/*.test.ts",
+      "backend/orchestrator/src/**/*.test.ts",
+      "backend/upload-handler/src/**/*.test.ts"
+    ]
+  },
+  "then": {
+    "type": "askAgent",
+    "prompt": "Run the test suites for all lambda functions (history-handler, orchestrator, and upload-handler). Execute `npm test` in each of the following directories: backend/history-handler, backend/orchestrator, and backend/upload-handler. Report the test results including pass/fail status, coverage metrics, and any failing tests with details."
+  }
+}
